@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prueba Piloto — Encuesta Q — Planificación energética del hábitat urbano para Salta</title>
+  <!-- Tipografías editoriales y de ficha técnica (Google Fonts con fallback local) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Diseño editable en styles.css -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       ENCABEZADO TERRITORIAL Y 3 SOLAPAS DE FICHERO
+       (Todo el contenido editable vive en config.js)
+       ====================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-block">
+          <span class="brand-inst" id="uiInstitucion">INENCO (CONICET — UNSa)</span>
+          <h1 class="brand-title" id="uiTitulo">Planificación energética del hábitat urbano para Salta (Prueba Piloto)</h1>
+        </div>
+      </div>
+
+      <!-- 3 Solapas principales visibles tipo carpeta/fichero -->
+      <nav class="folder-tabs" aria-label="Etapas de la encuesta">
+        <button class="folder-tab active" id="tabBtn-0" onclick="clickSolapa(0)">
+          <span class="tab-num">1</span>
+          <span>Portada y datos</span>
+        </button>
+        <button class="folder-tab locked" id="tabBtn-1" onclick="clickSolapa(1)">
+          <span class="tab-num">2</span>
+          <span id="tabLabelGrilla">Grilla Q (0/35)</span>
+        </button>
+        <button class="folder-tab locked" id="tabBtn-2" onclick="clickSolapa(2)">
+          <span class="tab-num">3</span>
+          <span>Preguntas de cierre</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ====================================================================
+         SOLAPA 1: PORTADA, PREÁMBULO DOCTORAL Y CAMPOS DE ESCRITURA LIBRE
+         ==================================================================== -->
+    <section id="step-0" class="step-section active">
+      <div class="card">
+        <h2 id="uiPortadaTitulo">Encuesta de Percepciones Sociales (Metodología Q)</h2>
+        <p id="uiPortadaPreambulo" class="muted"></p>
+
+        <div class="info-banner" id="uiPortadaResumenPasos"></div>
+
+        <h3 id="uiCamposTitulo">Datos del participante</h3>
+        <p id="uiCamposSubtitulo" class="muted" style="margin-top:0;"></p>
+
+        <div class="form-group">
+          <label class="form-label" for="inputIdInterna" id="uiLabelId">Identificador o seudónimo *</label>
+          <input type="text" id="inputIdInterna" class="form-input" maxlength="24" />
+          <span class="form-hint" id="uiAyudaId"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputPertenencia" id="uiLabelPertenencia">Pertenencia institucional, ocupación o rol vinculado al tema *</label>
+          <input type="text" id="inputPertenencia" class="form-input" maxlength="160" />
+          <span class="form-hint" id="uiAyudaPertenencia"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputContextoOpcional" id="uiLabelContexto">Aclaración adicional de área o trayectoria (opcional)</label>
+          <input type="text" id="inputContextoOpcional" class="form-input" maxlength="160" />
+        </div>
+
+        <!-- Nota de confidencialidad y anonimización -->
+        <div class="privacy-box">
+          <strong>Confidencialidad y tratamiento de la información</strong>
+          <span id="uiNotaConfidencialidad"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-row">
+            <input type="checkbox" id="checkConsentimiento" />
+            <span id="uiTextoConsentimiento"></span>
+          </label>
+        </div>
+
+        <div class="btn-row" style="justify-content:flex-end;">
+          <button class="btn btn-primary" onclick="iniciarGrilla()">Continuar a la Grilla Q &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SOLAPA 2: CODIFICACIÓN DIRECTA SOBRE LA GRILLA Q (-4 A +4, N = 35)
+         ==================================================================== -->
+    <section id="step-1" class="step-section">
+      <div class="card" style="padding:15px 18px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:240px;">
+            <h2 style="margin-bottom:4px; font-size:1.15rem;">Ordenamiento directo en la Grilla Q</h2>
+            <p class="muted" id="uiConsignaGrilla" style="margin:0; font-size:0.86rem;"></p>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+            <span class="status-chip" id="p1ContadorUbicadas">Ubicadas: 0 / 35</span>
+            <button class="btn btn-danger-outline" onclick="vaciarGrilla()">Vaciar tablero</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini-mapa interactivo de avance de las 35 fichas -->
+      <div class="minimap-wrap">
+        <div class="minimap-head">
+          <span><strong>Mapa de avance (35 fichas):</strong> toca cualquier número para ir directo a esa afirmación</span>
+          <span id="miniMapResumen" style="font-family:var(--fuente-mono); font-weight:700;">0 / 35 ubicadas</span>
+        </div>
+        <div class="minimap-grid" id="miniMapGrid"></div>
+      </div>
+
+      <!-- Ficha en mano (Panel de foco fijo superior para 1 clic / 2 clics swap) -->
+      <div id="activeDock" class="active-hand-bar visible">
+        <div class="active-hand-header">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="focus-pill" id="dockBadge">Siguiente ficha</span>
+            <span class="dock-card-code" id="dockTitle">FICHA #</span>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-xs" id="btnDockPrev" onclick="navegarPendiente(-1)" title="Ver ficha anterior">&larr; Ant.</button>
+            <button class="btn btn-secondary btn-xs" id="btnDockNext" onclick="navegarPendiente(1)" title="Ver ficha siguiente">Sig. &rarr;</button>
+            <button class="btn btn-danger-outline btn-xs" id="btnDevolverBandeja" style="display:none;" onclick="devolverActivaABandeja()">Quitar del tablero</button>
+          </div>
+        </div>
+
+        <p id="dockText" class="active-hand-text"></p>
+        <div id="dockHint" class="dock-hint"></div>
+
+        <div class="quick-col-picker" id="quickColPicker"></div>
+      </div>
+
+      <!-- Tablero Q-Sort enmarcado sobre mesa con gradiente de 9 tonos -->
+      <div class="board-frame">
+        <div class="q-grid-scroll">
+          <div class="q-grid" id="qGridBoard"></div>
+        </div>
+        <div class="grid-scale-caption">
+          <span>&larr; Mayor desacuerdo (-4)</span>
+          <span>Neutral / Indiferente (0)</span>
+          <span>Mayor acuerdo (+4) &rarr;</span>
+        </div>
+
+        <div class="btn-row" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--color-borde-fuerte);">
+          <button class="btn btn-secondary" onclick="irAPaso(0)">&larr; Volver a Portada</button>
+          <button class="btn btn-primary" id="btnIrCierre" onclick="irAPaso(2)" disabled>Continuar a las Preguntas de cierre (0/35) &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Fichero de tarjetas pendientes -->
+      <div class="card" id="traySectionCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0;">Fichas pendientes de ubicar (<span id="p1PendientesCount">35</span>)</h3>
+          <span class="muted" style="font-size:0.79rem;">Toca cualquier ficha para traerla al panel de arriba (o arrástrala al tablero en PC)</span>
+        </div>
+        <div class="tray-cards" id="trayCardsContainer"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SOLAPA 3: PREGUNTAS DE CIERRE (JUSTIFICACIÓN ESCRITA DE EXTREMOS)
+         ==================================================================== -->
+    <section id="step-2" class="step-section">
+      <div class="card">
+        <h2>Preguntas de cierre</h2>
+        <p class="muted" id="uiConsignaCierre"></p>
+
+        <h3 style="color:var(--color-acuerdo); margin-top:18px;">Afirmaciones con MAYOR ACUERDO (+4)</h3>
+        <div id="extremosMas4"></div>
+
+        <h3 style="color:var(--color-desacuerdo); margin-top:22px;">Afirmaciones con MAYOR DESACUERDO (-4)</h3>
+        <div id="extremosMenos4"></div>
+
+        <div class="form-group" style="margin-top:22px;">
+          <label class="form-label" for="inputComentarioFinal">Comentarios adicionales (opcional)</label>
+          <textarea id="inputComentarioFinal" class="form-textarea" placeholder="¿Hubo alguna afirmación del centro (0) que le resultó difícil de ubicar, o considera que faltó abordar algún aspecto clave sobre energía y hábitat urbano en Salta?"></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="irAPaso(1)">&larr; Volver a la Grilla Q</button>
+          <button class="btn btn-primary" id="btnEnviarEncuesta" onclick="enviarEncuesta()">Finalizar y enviar encuesta &#10004;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PANTALLA DE CONFIRMACIÓN, ENVÍO Y RESPALDO
+         ==================================================================== -->
+    <section id="step-3" class="step-section">
+      <div class="card" style="text-align:center; padding:32px 22px;">
+        <div style="font-size:2.4rem; margin-bottom:8px;">&#9989;</div>
+        <h2 style="color:var(--color-acuerdo);">¡Muchas gracias por completar la encuesta!</h2>
+        <p id="uiEstadoEnvio" class="muted" style="max-width:560px; margin:0 auto 18px auto;"></p>
+
+        <div class="info-banner" style="text-align:left; max-width:600px; margin:14px auto;">
+          <strong>Resumen de registro:</strong>
+          <div id="uiResumenFinal" style="margin-top:6px; font-size:0.87rem;"></div>
+        </div>
+
+        <div class="btn-row" style="justify-content:center; margin-top:20px;">
+          <button class="btn btn-primary" onclick="descargarCSV()">&#128190; Descargar respaldo CSV (R / Ken-Q)</button>
+          <button class="btn btn-secondary" onclick="descargarJSON()">&#128196; Descargar JSON completo</button>
+          <button class="btn btn-secondary" onclick="copiarResumen()">&#128203; Copiar resumen</button>
+        </div>
+
+        <div style="margin-top:24px; padding-top:16px; border-top:1px solid var(--color-borde);">
+          <button class="btn btn-danger-outline" onclick="reiniciarParaNuevoParticipante()">Iniciar una nueva encuesta en este dispositivo</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- ======================================================================
+       SCRIPTS: 1) Configuración y Frases editables  2) Motor de la App
+       ====================================================================== -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
