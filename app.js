@@ -1,10 +1,10 @@
 /* ============================================================================
-   MOTOR INTERACTIVO DE LA ENCUESTA Q — MESA DE TRABAJO CON 3 SOLAPAS
+   MOTOR INTERACTIVO DEL ESTUDIO Q — MESA DE TRABAJO CON 3 SOLAPAS
    ============================================================================
    - Solapa 1: Portada, preámbulo doctoral y datos en escritura libre
    - Solapa 2: Codificación directa sobre el tablero Q (-4 a +4, gradiente 9 tonos)
                + mini-mapa interactivo de 35 fichas + swap en 2 clics
-   - Solapa 3: Preguntas de cierre (+4 y -4) + envío a Google Drive/Sheets
+   - Solapa 3: Preguntas de cierre (+4 y -4) + envío silencioso a Google Forms
    ============================================================================ */
 
 const STORAGE_KEY = "qsort_salta_piloto_v1_state";
@@ -41,7 +41,7 @@ function initApp() {
 }
 
 function aplicarTextosDesdeConfig() {
-  document.title = "Encuesta Q — " + CONFIG_ESTUDIO.titulo;
+  document.title = "Estudio Q — " + CONFIG_ESTUDIO.titulo;
   document.getElementById("uiInstitucion").textContent = CONFIG_ESTUDIO.institucion;
   document.getElementById("uiTitulo").textContent = CONFIG_ESTUDIO.titulo;
   document.getElementById("uiPortadaTitulo").textContent = CONFIG_ESTUDIO.subtitulo;
@@ -672,51 +672,56 @@ function construirPayloadFinal() {
   };
 }
 
-async function enviarEncuesta() {
+async function enviarEstudio() {
   if (totalUbicadasEnGrilla() !== Q_SET.length) {
     mostrarToast("Debe ubicar las 35 fichas en la grilla antes de enviar.", "error");
     return;
   }
 
-  const btn = document.getElementById("btnEnviarEncuesta");
+  const formUrl = (CONFIG_ESTUDIO.GOOGLE_FORM_URL || "").trim();
+  const entryId = (CONFIG_ESTUDIO.GOOGLE_FORM_ENTRY_ID || "").trim();
+  if (!formUrl || !entryId) {
+    mostrarToast("Error de configuración: destino de respuestas no configurado.", "error");
+    return;
+  }
+
+  const btn = document.getElementById("btnEnviarEstudio");
   btn.disabled = true;
-  btn.textContent = "Enviando encuesta...";
+  btn.textContent = "Enviando participación...";
 
   ultimoPayload = construirPayloadFinal();
-  const url = (CONFIG_ESTUDIO.GOOGLE_SCRIPT_URL || "").trim();
 
-  if (url) {
-    try {
-      await fetch(url, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(ultimoPayload)
-      });
-      mostrarToast("¡Encuesta enviada con éxito!", "ok");
-    } catch (err) {
-      mostrarToast("No se pudo enviar por un problema de conexión. Verificá tu internet e intentá nuevamente.", "error");
-      btn.disabled = false;
-      btn.textContent = "Finalizar y enviar encuesta ✔";
-      return;
-    }
-  } else {
-    console.warn("GOOGLE_SCRIPT_URL no configurada en config.js: envío a la nube omitido.");
+  try {
+    const bodyParams = new URLSearchParams();
+    bodyParams.append(entryId, JSON.stringify(ultimoPayload));
+
+    await fetch(formUrl, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+      body: bodyParams.toString()
+    });
+    mostrarToast("¡Participación enviada con éxito!", "ok");
+  } catch (err) {
+    mostrarToast("No se pudo enviar por un problema de conexión. Verificá tu internet e intentá nuevamente.", "error");
+    btn.disabled = false;
+    btn.textContent = "Finalizar y enviar participación ✔";
+    return;
   }
 
   state.enviado = true;
   guardarEstado();
 
   document.getElementById("uiEstadoEnvio").textContent =
-    "Sus respuestas fueron registradas correctamente. Agradecemos su tiempo y su aporte a esta investigación doctoral (INENCO — CONICET / UNSa).";
+    "Sus respuestas fueron registradas correctamente. Agradecemos su tiempo y su aporte a este estudio doctoral (INENCO — CONICET / UNSa).";
 
   btn.disabled = false;
-  btn.textContent = "Finalizar y enviar encuesta ✔";
+  btn.textContent = "Finalizar y enviar participación ✔";
   irAPaso(3);
 }
 
 function reiniciarParaNuevoParticipante() {
-  if (!state.enviado && !confirm("¿Desea reiniciar el progreso guardado en este navegador para iniciar una nueva encuesta?")) return;
+  if (!state.enviado && !confirm("¿Desea reiniciar el progreso guardado en este navegador para iniciar una nueva participación?")) return;
   localStorage.removeItem(STORAGE_KEY);
   location.reload();
 }

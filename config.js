@@ -3,7 +3,7 @@
    ============================================================================
    ATAJO RÁPIDO EN GITHUB:
    Para cambiar el preámbulo, las etiquetas de la portada, las consignas o la
-   URL de Google Sheets, abre este archivo en tu repositorio y haz clic en el
+   URL de recepción en Google Forms, abre este archivo en tu repositorio y haz clic en el
    ícono de lápiz (Edit). Guarda con "Commit changes" y la web se actualiza en
    ~30 segundos.
    ============================================================================ */
@@ -44,7 +44,7 @@ const CONFIG_ESTUDIO = {
 
   // --- 3. CONFIDENCIALIDAD Y CONSENTIMIENTO ---
   notaConfidencialidad:
-    "Toda la información proporcionada en esta encuesta será anonimizada y resguardada bajo estricta confidencialidad. Los datos serán utilizados exclusivamente con fines de investigación académica y científica en el marco de esta tesis doctoral (INENCO–CONICET / UNSa), sin divulgación de identidades individuales.",
+    "Toda la información proporcionada en este estudio será anonimizada y resguardada bajo estricta confidencialidad. Los datos serán utilizados exclusivamente con fines de investigación académica y científica en el marco de esta tesis doctoral (INENCO–CONICET / UNSa), sin divulgación de identidades individuales.",
 
   textoConsentimiento:
     "Comprendo que mi participación es voluntaria y acepto que mis respuestas anonimizadas sean analizadas con fines de investigación académica.",
@@ -53,16 +53,15 @@ const CONFIG_ESTUDIO = {
   consignaGrilla:
     "Ubique cada afirmación directamente en el tablero desde -4 (mayor desacuerdo) hasta +4 (mayor acuerdo). Las columnas de los extremos son las más importantes; el centro (-1, 0, +1) refleja neutralidad o menor prioridad. Puede mover o intercambiar cualquier ficha ya ubicada en 2 clics (o arrastrándola en PC).",
   consignaCierre:
-    "Para completar la encuesta y comprender mejor su perspectiva, le pedimos responder brevemente por escrito por qué ubicó las siguientes afirmaciones en los extremos del tablero (+4 y -4).",
+    "Para completar el estudio y comprender mejor su perspectiva, le pedimos responder brevemente por escrito por qué ubicó las siguientes afirmaciones en los extremos del tablero (+4 y -4).",
 
   // --- 5. COMPORTAMIENTO ---
   // true = cada participante recibe las 35 fichas en un orden aleatorio distinto
   mezclarOrdenPorParticipante: true,
 
-  // --- 6. CONEXIÓN AUTOMÁTICA CON TU GOOGLE DRIVE / GOOGLE SHEETS ---
-  // Pega aquí la URL obtenida al implementar google_apps_script.js en tu planilla
-  // dentro de tu carpeta de Drive. Mientras esté vacía (""), funciona con descarga local.
-  GOOGLE_SCRIPT_URL: ""
+  // --- 6. CONEXIÓN AUTOMÁTICA CON GOOGLE FORMS (BUZÓN DE RESPUESTAS) ---
+  GOOGLE_FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSfSBf0TIn-ImD5X9jitfLEbluIxZCs7hGnkLqPA5qrK8eJcEQ/formResponse",
+  GOOGLE_FORM_ENTRY_ID: "entry.2032041451"
 };
 
 /* ============================================================================

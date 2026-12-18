@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prueba Piloto — Encuesta Q — Planificación energética del hábitat urbano para Salta</title>
+  <title>Prueba Piloto — Estudio Q — Planificación energética del hábitat urbano para Salta</title>
   <!-- Tipografías editoriales y de ficha técnica (Google Fonts con fallback local) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,7 +27,7 @@
       </div>
 
       <!-- 3 Solapas principales visibles tipo carpeta/fichero -->
-      <nav class="folder-tabs" aria-label="Etapas de la encuesta">
+      <nav class="folder-tabs" aria-label="Etapas del estudio">
         <button class="folder-tab active" id="tabBtn-0" onclick="clickSolapa(0)">
           <span class="tab-num">1</span>
           <span>Portada y datos</span>
@@ -51,7 +51,7 @@
          ==================================================================== -->
     <section id="step-0" class="step-section active">
       <div class="card">
-        <h2 id="uiPortadaTitulo">Encuesta de Percepciones Sociales (Metodología Q)</h2>
+        <h2 id="uiPortadaTitulo">Estudio de Percepciones Sociales (Metodología Q)</h2>
         <p id="uiPortadaPreambulo" class="muted"></p>
 
         <div class="info-banner" id="uiPortadaResumenPasos"></div>
@@ -189,7 +189,7 @@
 
         <div class="btn-row">
           <button class="btn btn-secondary" onclick="irAPaso(1)">&larr; Volver a la Grilla Q</button>
-          <button class="btn btn-primary" id="btnEnviarEncuesta" onclick="enviarEncuesta()">Finalizar y enviar encuesta &#10004;</button>
+          <button class="btn btn-primary" id="btnEnviarEstudio" onclick="enviarEstudio()">Finalizar y enviar participación &#10004;</button>
         </div>
       </div>
     </section>
@@ -202,11 +202,11 @@
         <div style="font-size:2.4rem; margin-bottom:10px;">&#9989;</div>
         <h2 style="color:var(--color-acuerdo); margin-bottom:12px;">¡Muchas gracias por participar!</h2>
         <p id="uiEstadoEnvio" class="muted" style="max-width:540px; margin:0 auto 26px auto;">
-          Sus respuestas fueron registradas correctamente. Agradecemos su tiempo y su aporte a esta investigación doctoral (INENCO — CONICET / UNSa).
+          Sus respuestas fueron registradas correctamente. Agradecemos su tiempo y su aporte a esta estudio doctoral (INENCO — CONICET / UNSa).
         </p>
 
         <div style="padding-top:18px; border-top:1px solid var(--color-borde);">
-          <button class="btn btn-secondary" onclick="reiniciarParaNuevoParticipante()">Iniciar una nueva encuesta</button>
+          <button class="btn btn-secondary" onclick="reiniciarParaNuevoParticipante()">Iniciar una nueva participación</button>
         </div>
       </div>
     </section>
