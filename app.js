@@ -685,7 +685,6 @@ async function enviarEncuesta() {
   ultimoPayload = construirPayloadFinal();
   const url = (CONFIG_ESTUDIO.GOOGLE_SCRIPT_URL || "").trim();
 
-  let mensajeEstado = "";
   if (url) {
     try {
       await fetch(url, {
@@ -694,88 +693,30 @@ async function enviarEncuesta() {
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(ultimoPayload)
       });
-      mensajeEstado = "Sus respuestas fueron enviadas y registradas correctamente en la base de datos de la investigación. Si lo desea, también puede descargar un respaldo local.";
       mostrarToast("¡Encuesta enviada con éxito!", "ok");
     } catch (err) {
-      mensajeEstado = "No se pudo verificar la conexión a internet al enviar. Por favor, toque 'Descargar respaldo CSV' o 'Copiar resumen' y envíelo al equipo de investigación.";
-      mostrarToast("Sin conexión: descargue el respaldo CSV", "error");
+      mostrarToast("No se pudo enviar por un problema de conexión. Verificá tu internet e intentá nuevamente.", "error");
+      btn.disabled = false;
+      btn.textContent = "Finalizar y enviar encuesta ✔";
+      return;
     }
   } else {
-    mensajeEstado = "Modo de prueba local (URL de Google Sheets aún no configurada en config.js). Puede descargar ahora el archivo CSV listo para R / Ken-Q o el JSON completo.";
+    console.warn("GOOGLE_SCRIPT_URL no configurada en config.js: envío a la nube omitido.");
   }
 
   state.enviado = true;
   guardarEstado();
 
-  document.getElementById("uiEstadoEnvio").textContent = mensajeEstado;
-  document.getElementById("uiResumenFinal").innerHTML = `
-    <div><strong>Identificador / Seudónimo:</strong> ${escapeHtml(ultimoPayload.id_participante)}</div>
-    <div><strong>Pertenencia / Rol:</strong> ${escapeHtml(ultimoPayload.pertenencia_rol)}${ultimoPayload.contexto_opcional ? " — " + escapeHtml(ultimoPayload.contexto_opcional) : ""}</div>
-    <div><strong>Tiempo total:</strong> ${Math.floor(ultimoPayload.duracion_seg / 60)} min ${ultimoPayload.duracion_seg % 60} seg</div>
-    <div><strong>Fichas en +4:</strong> ${ultimoPayload.extremos_mas4.map(x => "#" + x.id).join(", ")} &nbsp;|&nbsp; <strong>Fichas en -4:</strong> ${ultimoPayload.extremos_menos4.map(x => "#" + x.id).join(", ")}</div>
-  `;
+  document.getElementById("uiEstadoEnvio").textContent =
+    "Sus respuestas fueron registradas correctamente. Agradecemos su tiempo y su aporte a esta investigación doctoral (INENCO — CONICET / UNSa).";
 
   btn.disabled = false;
   btn.textContent = "Finalizar y enviar encuesta ✔";
   irAPaso(3);
 }
 
-function descargarCSV() {
-  const p = ultimoPayload || construirPayloadFinal();
-  const headers = ["timestamp", "id_participante", "pertenencia_rol", "contexto_opcional", "duracion_seg"];
-  const row = [p.timestamp_fin, p.id_participante, p.pertenencia_rol, p.contexto_opcional, p.duracion_seg];
-
-  for (let i = 1; i <= Q_SET.length; i++) {
-    headers.push("Q" + String(i).padStart(2, "0"));
-    row.push(p.puntajes_qset[i] !== undefined ? p.puntajes_qset[i] : "");
-  }
-
-  headers.push("mas4_ids", "mas4_justif", "menos4_ids", "menos4_justif", "comentario_general");
-  row.push(
-    p.extremos_mas4.map(x => x.id).join("|"),
-    p.extremos_mas4.map(x => `[#${x.id}] ${x.justificacion}`).join(" // "),
-    p.extremos_menos4.map(x => x.id).join("|"),
-    p.extremos_menos4.map(x => `[#${x.id}] ${x.justificacion}`).join(" // "),
-    p.comentario_general
-  );
-
-  const csvEscape = v => `"${String(v).replace(/"/g, '""')}"`;
-  const csvContent = "\uFEFF" + headers.join(",") + "\n" + row.map(csvEscape).join(",") + "\n";
-  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `QSort_${p.id_participante.replace(/\s+/g, "_")}.csv`;
-  a.click();
-}
-
-function descargarJSON() {
-  const p = ultimoPayload || construirPayloadFinal();
-  const blob = new Blob([JSON.stringify(p, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `QSort_${p.id_participante.replace(/\s+/g, "_")}.json`;
-  a.click();
-}
-
-function copiarResumen() {
-  const p = ultimoPayload || construirPayloadFinal();
-  const vector = [];
-  for (let i = 1; i <= Q_SET.length; i++) vector.push(`Q${String(i).padStart(2,"0")}:${p.puntajes_qset[i]}`);
-  const txt = [
-    `Encuesta Q Salta | ID: ${p.id_participante} | Rol: ${p.pertenencia_rol}`,
-    `Vector: ${vector.join(", ")}`,
-    `+4: ${p.extremos_mas4.map(x => `#${x.id} (${x.justificacion})`).join(" | ")}`,
-    `-4: ${p.extremos_menos4.map(x => `#${x.id} (${x.justificacion})`).join(" | ")}`,
-    p.comentario_general ? `Comentario: ${p.comentario_general}` : ""
-  ].filter(Boolean).join("\n");
-
-  navigator.clipboard.writeText(txt).then(() => {
-    mostrarToast("Resumen copiado al portapapeles.", "ok");
-  });
-}
-
 function reiniciarParaNuevoParticipante() {
-  if (!confirm("¿Borrar el progreso guardado en este navegador para registrar un nuevo participante?")) return;
+  if (!state.enviado && !confirm("¿Desea reiniciar el progreso guardado en este navegador para iniciar una nueva encuesta?")) return;
   localStorage.removeItem(STORAGE_KEY);
   location.reload();
 }
