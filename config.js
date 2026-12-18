@@ -174,7 +174,7 @@ const Q_SET = [
     "id": 15,
     "id_concourse": 70,
     "tema": "G&R",
-    "texto": "Para que los esquemas descentralizados de energía puedan crecer de verdad, hace falta que la Nación y las provincias acuerden reglas unificadas y contratos modelo obligatorios, en lugar de dejar que cada provincia o municipio defina trámites y condiciones distintas."
+    "texto": "Para que los esquemas descentralizados de energía puedan crecer de verdad, hace falta que la Nación y las provincias acuerden reglas unificadas, en lugar de dejar que cada provincia o municipio defina trámites y condiciones distintas."
   },
   {
     "id": 16,
@@ -210,13 +210,13 @@ const Q_SET = [
     "id": 21,
     "id_concourse": 88,
     "tema": "TES",
-    "texto": "En asentamientos urbanos donde la conexión formal tarda años en llegar, instalar soluciones solares autónomas es una alternativa válida para mejorar el acceso de inmediato, aun cuando tengan menor potencia y no reemplacen por completo a las redes tradicionales."
+    "texto": "En asentamientos urbanos donde la conexión formal tarda años en llegar, instalar soluciones solares autónomas es una alternativa válida para mejorar el acceso de inmediato."
   },
   {
     "id": 22,
     "id_concourse": 30,
     "tema": "PEC",
-    "texto": "Para lograr un consumo doméstico de electricidad más eficiente lo más importante es disponer de electrodomésticos e instalaciones modernas asequibles; las pautas de consumo y comportamientos de los usuarios son irrelevantes en comparación."
+    "texto": "Para lograr un consumo doméstico de electricidad más eficiente lo más importante es disponer de electrodomésticos e instalaciones modernas asequibles."
   },
   {
     "id": 23,
@@ -240,13 +240,13 @@ const Q_SET = [
     "id": 26,
     "id_concourse": 72,
     "tema": "G&R",
-    "texto": "En barrios donde es difícil que llegue el servicio formal, la regulación debería reconocer y respaldar legalmente a cooperativas o comisiones vecinales para administrar soluciones locales de energía, en lugar de prohibir toda gestión por fuera de la empresa concesionada."
+    "texto": "En barrios donde es difícil que llegue el servicio formal, la regulación debería reconocer y respaldar legalmente a cooperativas o comisiones vecinales para administrar soluciones locales de energía."
   },
   {
     "id": 27,
     "id_concourse": 66,
     "tema": "G&R",
-    "texto": "Sumar exigencias obligatorias de aislación y bajo consumo en el código de edificación municipal puede resultar contraproducente al encarecer los proyectos y agregar requisitos en los planos, empuja a que más obras privadas se ejecuten sin permisos ni control."
+    "texto": "Sumar exigencias obligatorias de aislación y bajo consumo energético en el código de edificación municipal sería contraproducente para la generación de viviendas accesibles."
   },
   {
     "id": 28,
@@ -282,7 +282,7 @@ const Q_SET = [
     "id": 33,
     "id_concourse": 44,
     "tema": "HI",
-    "texto": "Ampliar la red de gas natural hacia los barrios que hoy dependen predominantemente de la garrafa tiene que seguir siendo una prioridad urbana, antes que apostar a que esos hogares resuelvan sus necesidades con electricidad aunque sea renovable."
+    "texto": "Ampliar la red de gas natural hacia los barrios que hoy dependen predominantemente de la garrafa tiene que seguir siendo una prioridad urbana, antes que apostar a que esos hogares resuelvan sus necesidades con electricidad (aunque sea renovable)."
   },
   {
     "id": 34,
@@ -294,6 +294,6 @@ const Q_SET = [
     "id": 35,
     "id_concourse": 65,
     "tema": "G&R",
-    "texto": "El Municipio debería incorporar exigencias obligatorias de aislación y bajo consumo en el código de edificación de manera gradual —empezando por edificios grandes hasta llegar a viviendas comunes—, aunque eso vuelva más exigentes los permisos y eleve el costo inicial de obra."
+    "texto": "No deberían incluirse las tasas municipales, agua y cargos ajenos en la factura de electricidad; es preferible correr el riesgo de disminuir la recaudación local antes que seguir distorsionando el precio real para los usuarios."
   }
 ];
