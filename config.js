@@ -90,7 +90,7 @@ const Q_SET = [
     "id": 1,
     "id_concourse": 45,
     "tema": "HI",
-    "texto": "Las exigencias de aislación y calidad térmica deberían aplicarse primero a edificios grandes y desarrollos inmobiliarios, dejando afuera a las viviendas chicas o ampliaciones familiares para no encarecer ni complejizar la construcción particular o la autoconstrucción."
+    "texto": "Las exigencias de aislación y calidad térmica deberían aplicarse primero a edificios grandes y desarrollos inmobiliarios, dejando afuera a las viviendas chicas o ampliaciones familiares para no encarecer ni complejizar la construcción particular."
   },
   {
     "id": 2,
