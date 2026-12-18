@@ -120,7 +120,7 @@ const Q_SET = [
     "id": 6,
     "id_concourse": 12,
     "tema": "ECE",
-    "texto": "Actualmente, resolver la asequibilidad de las tarifas depende más de las políticas de ingreso y de la mejora de la economía en general más que de la política energética."
+    "texto": "Actualmente, hacer que las tarifas sean accesibles depende más de las políticas de ingreso y de la mejora de la economía en general más que de la política energética."
   },
   {
     "id": 7,
