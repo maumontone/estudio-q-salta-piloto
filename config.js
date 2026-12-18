@@ -17,7 +17,7 @@ const CONFIG_ESTUDIO = {
   // Preámbulo / contexto de la investigación doctoral (puedes usar párrafos con <br><br>)
   preambuloHtml:
    "Este estudio forma parte de una <strong>investigación doctoral</strong> desarrollada en el Instituto de Investigaciones en Energía No Convencional (INENCO — CONICET / Universidad Nacional de Salta). Su propósito es conocer las distintas perspectivas que existen en Salta sobre la <strong>planificación energética del hábitat urbano</strong>: el acceso a la energía, las viviendas, las tarifas, las prácticas de consumo y la transición hacia energías renovables.<br><br>" +
-    "No hay respuestas correctas ni incorrectas. Nos interesa tu punto de vista: el valor del estudio radica en recoger la diversidad real de miradas. Este estudio utiliza una herramienta participativa conocida como Metodolgía Q, que permite mapear sistemáticamente las distintas perspectivas.<br><br>" +
+    "No hay respuestas correctas ni incorrectas. Nos interesa tu punto de vista: el valor del estudio radica en recoger la diversidad real de miradas. Este estudio utiliza una herramienta participativa conocida como Metodolgía Q, que permite mapear sistemáticamente distintas perspectivas en torno a un tema/problema.<br><br>" +
     "Tu participación es <strong>voluntaria</strong> y puedes interrumpirla en cualquier momento.",
   resumenPasosHtml:
     "<strong>¿Qué tendrás que hacer? (Duración estimada: 15 a 20 minutos)</strong><br>" +
