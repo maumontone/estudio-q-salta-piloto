@@ -2,10 +2,9 @@
    ARCHIVO MAESTRO EDITABLE — VERSIÓN PRUEBA PILOTO (config.js)
    ============================================================================
    ATAJO RÁPIDO EN GITHUB:
-   Para cambiar el preámbulo, las etiquetas de la portada, las consignas o la
-   URL de recepción en Google Forms, abre este archivo en tu repositorio y haz clic en el
-   ícono de lápiz (Edit). Guarda con "Commit changes" y la web se actualiza en
-   ~30 segundos.
+   Para cambiar el preámbulo, el correo de contacto, las consignas o la URL de
+   Google Forms, abrí este archivo en tu repositorio y hacé clic en el ícono de
+   lápiz (Edit). Guardá con "Commit changes" y la web se actualiza en ~30 seg.
    ============================================================================ */
 
 const CONFIG_ESTUDIO = {
@@ -14,16 +13,17 @@ const CONFIG_ESTUDIO = {
   titulo: "Planificación energética del hábitat urbano para Salta (Prueba Piloto)",
   subtitulo: "Estudio de percepciones sociales sobre energía, vivienda y ciudad",
 
-  // Preámbulo / contexto de la investigación doctoral (puedes usar párrafos con <br><br>)
+  // Preámbulo / contexto (única mención a la Metodología Q en toda la plataforma)
   preambuloHtml:
-   "Este estudio forma parte de una <strong>investigación doctoral</strong> desarrollada en el Instituto de Investigaciones en Energía No Convencional (INENCO — CONICET / Universidad Nacional de Salta). Su propósito es conocer las distintas perspectivas que existen en Salta sobre la <strong>planificación energética del hábitat urbano</strong>: el acceso a la energía, las viviendas, las tarifas, las prácticas de consumo y la transición hacia energías renovables.<br><br>" +
-    "No hay respuestas correctas ni incorrectas. Nos interesa tu punto de vista: el valor del estudio radica en recoger la diversidad real de miradas. Este estudio utiliza una herramienta participativa conocida como Metodolgía Q, que permite mapear sistemáticamente distintas perspectivas en torno a un tema/problema.<br><br>" +
+    "Este estudio forma parte de una <strong>investigación doctoral</strong> desarrollada en el Instituto de Investigaciones en Energía No Convencional (INENCO — CONICET / Universidad Nacional de Salta). Su propósito es conocer las distintas perspectivas que existen en Salta sobre la <strong>planificación energética del hábitat urbano</strong>: el acceso a la energía, las viviendas, las tarifas, las prácticas de consumo y la transición hacia energías renovables.<br><br>" +
+    "No hay respuestas correctas ni incorrectas. Nos interesa tu punto de vista: el valor del estudio radica en recoger la diversidad real de miradas. Este estudio utiliza una herramienta participativa conocida como Metodología Q, que permite mapear sistemáticamente distintas perspectivas en torno a un tema/problema.<br><br>" +
     "Tu participación es <strong>voluntaria</strong> y puedes interrumpirla en cualquier momento.",
+
   resumenPasosHtml:
     "<strong>¿Qué tendrás que hacer? (Duración estimada: 15 a 20 minutos)</strong><br>" +
     "1. <strong>Datos de participación:</strong> completar una breve identificación interna como participante (podes usar nombre o seudónimo).<br>" +
-    "2. <strong>Ordenamiento de frases:</strong> ubicar 35 afirmaciones en un tablero que va de -4 (mayor desacuerdo) a +4 (mayor acuerdo). La grilla tiene forma de campana: hay pocos lugares en los extremos y más en el centro, para que puedas jerarquizar tus preferencias. Puedes mover o intercambiar las frases en cualquier momento.<br>" +
-    "3. <strong>Comentarios finales:</strong> explicar brevemente por qué ubicaste las dos frases en +4 y las dos frases en -4. Hay un campo opcional para comentarios adicionales.<br><br>",
+    "2. <strong>Tablero de frases:</strong> ubicar 35 afirmaciones en un tablero que va de -4 (mayor desacuerdo) a +4 (mayor acuerdo). El tablero tiene forma de campana: hay pocos lugares en los extremos y más en el centro, para que puedas jerarquizar tus preferencias. Puedes mover o intercambiar las frases en cualquier momento.<br>" +
+    "3. <strong>Comentarios finales:</strong> explicar brevemente por qué ubicaste las dos frases en +4 y las dos frases en -4. Hay un campo opcional para comentarios adicionales.",
 
   // --- 2. ETIQUETAS Y TEXTOS DE AYUDA DE LA PORTADA (ESCRITURA LIBRE) ---
   camposPortada: {
@@ -32,7 +32,7 @@ const CONFIG_ESTUDIO = {
 
     idLabel: "Identificador interno o seudónimo *",
     idPlaceholder: "Nombre de pila, iniciales, apodo o seudónimo de tu elección.",
-    idAyuda:  "Se usa solo como referencia interna para diferenciar cada participación. No aparecerá en ningún reporte ni publicación.",
+    idAyuda: "Se usa solo como referencia interna para diferenciar cada participación. No aparecerá en ningún reporte ni publicación.",
 
     pertenenciaLabel: "Pertenencia institucional, ocupación o rol vinculado al tema *",
     pertenenciaPlaceholder: "Ej.: organismo público, empresa de servicios, docencia/investigación, organización barrial, vecino/a...",
@@ -49,23 +49,28 @@ const CONFIG_ESTUDIO = {
   textoConsentimiento:
     "Comprendo que mi participación es voluntaria y acepto que mis respuestas anonimizadas sean analizadas con fines de investigación académica.",
 
-  // --- 4. CONSIGNAS DE LA GRILLA Q Y PREGUNTAS DE CIERRE ---
+  // --- 4. CONSIGNAS DEL TABLERO DE FRASES Y PREGUNTAS DE CIERRE ---
   consignaGrilla:
-    "Ubique cada afirmación directamente en el tablero desde -4 (mayor desacuerdo) hasta +4 (mayor acuerdo). Las columnas de los extremos son las más importantes; el centro (-1, 0, +1) refleja neutralidad o menor prioridad. Puede mover o intercambiar cualquier ficha ya ubicada en 2 clics (o arrastrándola en PC).",
+    "Ubique cada afirmación en el tablero desde -4 (mayor desacuerdo) hasta +4 (mayor acuerdo). Pase el cursor sobre cualquier número ya ubicado para leer la frase, o haga clic para verla completa arriba, moverla o intercambiarla en 2 clics (o arrastrándola en PC).",
   consignaCierre:
     "Para completar el estudio y comprender mejor su perspectiva, le pedimos responder brevemente por escrito por qué ubicó las siguientes afirmaciones en los extremos del tablero (+4 y -4).",
 
-  // --- 5. COMPORTAMIENTO ---
-  // true = cada participante recibe las 35 fichas en un orden aleatorio distinto
+  // --- 5. CONTACTO DE CONSULTA (se muestra en portada y pantalla de agradecimiento) ---
+  // Completá tu correo entre comillas para activarlo en portada y cierre:
+  contactoNombre: "Lic. Mauro Alejandro Montone",
+  contactoEmail: "mauromontone@hotmail.com",
+
+  // --- 6. COMPORTAMIENTO ---
+  // true = cada participante recibe las 35 frases en un orden aleatorio distinto
   mezclarOrdenPorParticipante: true,
 
-  // --- 6. CONEXIÓN AUTOMÁTICA CON GOOGLE FORMS (BUZÓN DE RESPUESTAS) ---
+  // --- 7. CONEXIÓN AUTOMÁTICA CON GOOGLE FORMS (BUZÓN DE RESPUESTAS) ---
   GOOGLE_FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSfSBf0TIn-ImD5X9jitfLEbluIxZCs7hGnkLqPA5qrK8eJcEQ/formResponse",
   GOOGLE_FORM_ENTRY_ID: "entry.2032041451"
 };
 
 /* ============================================================================
-   ESTRUCTURA DE LA GRILLA Q (N = 35 | Distribución cuasi-normal simétrica)
+   ESTRUCTURA DEL TABLERO (N = 35 | Distribución cuasi-normal simétrica)
    Suma de cupos: 2 + 3 + 4 + 5 + 7 + 5 + 4 + 3 + 2 = 35
    ============================================================================ */
 const CONFIG_GRILLA = [
@@ -81,7 +86,7 @@ const CONFIG_GRILLA = [
 ];
 
 /* ============================================================================
-   Q-SET DEFINITIVO (35 AFIRMACIONES NUMERADAS ALEATORIAMENTE, SEMILLA = 2026)
+   FRASES DEFINITIVAS (N = 35 | Editadas manualmente por el investigador)
    Nota: "tema" (ECE, PEC, HI, G&R, TES) e "id_concourse" se conservan como
    referencia interna para el análisis y NO se muestran al participante.
    ============================================================================ */

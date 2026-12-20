@@ -597,9 +597,9 @@ body {
 
 .q-grid {
   display: grid;
-  grid-template-columns: repeat(9, minmax(78px, 1fr));
+  grid-template-columns: repeat(9, minmax(64px, 1fr));
   gap: 6px;
-  min-width: 730px;
+  min-width: 610px;
   align-items: start;
 }
 
@@ -611,7 +611,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  min-height: 120px;
+  min-height: 96px;
   transition: border-color 0.15s, background-color 0.15s;
 }
 
@@ -646,20 +646,21 @@ body {
   font-weight: 700;
 }
 
-/* Casillero troquelado vs Ficha física de cartulina */
+/* Casillero compacto: espacio vacío o solo número de frase (#01..#35) */
 .q-slot {
-  min-height: 58px;
+  height: 38px;
+  min-height: 38px;
   border-radius: 7px;
   border: 1.5px dashed var(--color-borde-fuerte);
-  background: rgba(248, 246, 241, 0.75);
+  background: rgba(248, 246, 241, 0.72);
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 5px;
-  font-size: 0.7rem;
-  color: var(--color-texto-suave);
+  padding: 2px 4px;
+  font-size: 0.78rem;
+  color: transparent;
   cursor: pointer;
+  user-select: none;
   transition: all 0.13s ease;
 }
 
@@ -675,10 +676,16 @@ body {
   border-top: 3px solid var(--color-primario);
   background: #ffffff;
   color: var(--color-texto);
-  align-items: flex-start;
-  justify-content: flex-start;
+  align-items: center;
+  justify-content: center;
   box-shadow: var(--sombra-ficha);
-  cursor: grab;
+  cursor: pointer;
+}
+
+.q-slot.filled:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-primario);
+  box-shadow: 0 3px 10px rgba(28, 36, 33, 0.13);
 }
 
 .q-slot.filled.col-neg { border-top-color: var(--color-desacuerdo); }
@@ -703,20 +710,86 @@ body {
 
 .slot-num {
   font-family: var(--fuente-mono);
-  font-size: 0.71rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  color: var(--color-primario);
-  margin-bottom: 2px;
+  color: var(--color-texto);
+  letter-spacing: 0.02em;
 }
 
-.slot-snippet {
-  font-size: 0.71rem;
-  line-height: 1.26;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-align: left;
+/* Tooltip flotante instantáneo al pasar el cursor sobre casilleros ocupados */
+.hover-preview {
+  position: fixed;
+  z-index: 400;
+  display: none;
+  max-width: 380px;
+  min-width: 240px;
+  background: #ffffff;
+  color: var(--color-texto);
+  border: 1.5px solid var(--color-primario);
+  border-radius: 10px;
+  padding: 11px 14px;
+  box-shadow: 0 12px 30px rgba(20, 36, 30, 0.22);
+  pointer-events: none;
+  line-height: 1.45;
+}
+
+.hover-preview.visible {
+  display: block;
+}
+
+.hover-preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--color-borde);
+  font-family: var(--fuente-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+.hover-preview-text {
+  font-size: 0.88rem;
+  color: var(--color-texto);
+  margin: 0 0 6px 0;
+}
+
+.hover-preview-foot {
+  font-size: 0.72rem;
+  color: var(--color-texto-suave);
+  font-weight: 600;
+}
+
+/* Bloque discreto de correo de contacto (portada y cierre) */
+.contact-strip {
+  margin: 14px 0 6px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--color-superficie-alt);
+  border: 1px solid var(--color-borde);
+  font-size: 0.84rem;
+  color: var(--color-texto-secundario);
+}
+
+.contact-strip a {
+  color: var(--color-primario);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-acuerdo-borde);
+}
+
+.contact-strip a:hover {
+  color: var(--color-primario-hover);
+  border-bottom-color: var(--color-primario);
+}
+
+.contact-strip-center {
+  max-width: 540px;
+  margin: 0 auto 22px auto;
+  text-align: center;
 }
 
 .grid-scale-caption {

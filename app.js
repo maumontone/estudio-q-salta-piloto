@@ -1,9 +1,10 @@
 /* ============================================================================
-   MOTOR INTERACTIVO DEL ESTUDIO Q — MESA DE TRABAJO CON 3 SOLAPAS
+   MOTOR INTERACTIVO DEL TABLERO DE FRASES — MESA DE TRABAJO CON 3 SOLAPAS
    ============================================================================
    - Solapa 1: Portada, preámbulo doctoral y datos en escritura libre
-   - Solapa 2: Codificación directa sobre el tablero Q (-4 a +4, gradiente 9 tonos)
-               + mini-mapa interactivo de 35 fichas + swap en 2 clics
+   - Solapa 2: Tablero de frases (-4 a +4, gradiente 9 tonos, casilleros compactos)
+               + vista previa flotante al pasar el cursor + lectura completa al clic
+               + mini-mapa interactivo de 35 frases + intercambio en 2 clics
    - Solapa 3: Preguntas de cierre (+4 y -4) + envío silencioso a Google Forms
    ============================================================================ */
 
@@ -38,10 +39,11 @@ function initApp() {
   asegurarEstructuraGrilla();
   poblarFormularioPortada();
   irAPaso(state.pasoActual, false);
+  window.addEventListener("scroll", ocultarHoverPreview, { passive: true });
 }
 
 function aplicarTextosDesdeConfig() {
-  document.title = "Estudio Q — " + CONFIG_ESTUDIO.titulo;
+  document.title = CONFIG_ESTUDIO.titulo;
   document.getElementById("uiInstitucion").textContent = CONFIG_ESTUDIO.institucion;
   document.getElementById("uiTitulo").textContent = CONFIG_ESTUDIO.titulo;
   document.getElementById("uiPortadaTitulo").textContent = CONFIG_ESTUDIO.subtitulo;
@@ -66,6 +68,32 @@ function aplicarTextosDesdeConfig() {
   document.getElementById("uiTextoConsentimiento").textContent = CONFIG_ESTUDIO.textoConsentimiento;
   document.getElementById("uiConsignaGrilla").textContent = CONFIG_ESTUDIO.consignaGrilla;
   document.getElementById("uiConsignaCierre").textContent = CONFIG_ESTUDIO.consignaCierre;
+
+  renderizarContacto();
+}
+
+function renderizarContacto() {
+  const email = (CONFIG_ESTUDIO.contactoEmail || "").trim();
+  const nombre = (CONFIG_ESTUDIO.contactoNombre || "").trim();
+  const elPortada = document.getElementById("uiContactoPortada");
+  const elCierre = document.getElementById("uiContactoCierre");
+  if (!email) {
+    if (elPortada) elPortada.style.display = "none";
+    if (elCierre) elCierre.style.display = "none";
+    return;
+  }
+  const emailSafe = escapeHtml(email);
+  const nombreTxt = nombre ? ` (${escapeHtml(nombre)})` : "";
+  const linkHtml = `<a href="mailto:${emailSafe}">${emailSafe}</a>`;
+
+  if (elPortada) {
+    elPortada.innerHTML = `<strong>Contacto por consultas:</strong> ${linkHtml}${nombreTxt}`;
+    elPortada.style.display = "block";
+  }
+  if (elCierre) {
+    elCierre.innerHTML = `Ante cualquier consulta o comentario adicional sobre la investigación, podés escribir a ${linkHtml}${nombreTxt}.`;
+    elCierre.style.display = "block";
+  }
 }
 
 function inicializarOrdenPresentacion() {
@@ -154,6 +182,7 @@ function leerYValidarPortada(mostrarError = true) {
 }
 
 function clickSolapa(numSolapa) {
+  ocultarHoverPreview();
   if (numSolapa === 0) {
     irAPaso(0);
     return;
@@ -171,7 +200,7 @@ function clickSolapa(numSolapa) {
   if (numSolapa === 2) {
     if (state.pasoActual === 0 && !leerYValidarPortada(true)) return;
     if (totalUbicadasEnGrilla() !== Q_SET.length) {
-      mostrarToast(`Debe ubicar las ${Q_SET.length} fichas en la Grilla Q antes de pasar a las Preguntas de cierre.`, "error");
+      mostrarToast(`Debe ubicar las ${Q_SET.length} frases en el Tablero de frases antes de pasar a las Preguntas de cierre.`, "error");
       return;
     }
     irAPaso(2);
@@ -184,7 +213,7 @@ function actualizarSolapas() {
   const portadaOk = datosInicialesValidos();
   const grillaOk = ubicadas === total;
 
-  document.getElementById("tabLabelGrilla").textContent = `Grilla Q (${ubicadas}/${total})`;
+  document.getElementById("tabLabelGrilla").textContent = `Tablero de frases (${ubicadas}/${total})`;
 
   const t0 = document.getElementById("tabBtn-0");
   const t1 = document.getElementById("tabBtn-1");
@@ -198,6 +227,7 @@ function actualizarSolapas() {
 }
 
 function irAPaso(numPaso, scrollArriba = true) {
+  ocultarHoverPreview();
   state.pasoActual = numPaso;
   guardarEstado();
 
@@ -223,7 +253,7 @@ function iniciarGrilla() {
   irAPaso(1);
 }
 
-/* ---------------- SOLAPA 2: GRILLA Q + MINI-MAPA + 9 TONOS ---------------- */
+/* ---------------- SOLAPA 2: TABLERO DE FRASES + MINI-MAPA + 9 TONOS ---------------- */
 function getUbicacionEnGrilla(stmtId) {
   const numId = Number(stmtId);
   for (const col of CONFIG_GRILLA) {
@@ -252,6 +282,7 @@ function asegurarTarjetaActivaValida() {
 }
 
 function renderPasoGrilla() {
+  ocultarHoverPreview();
   const totalUbicadas = totalUbicadasEnGrilla();
   const totalFrases = Q_SET.length;
   const pendientes = getPendientes();
@@ -280,8 +311,13 @@ function renderMiniMapa() {
     const colDef = score ? getColDef(score) : null;
     const toneCls = colDef ? colDef.tono : "";
     const activeCls = tarjetaActiva === id ? "is-active" : "";
-    const tip = score ? `Ficha #${id} (ubicada en ${score})` : `Ficha #${id} (pendiente)`;
-    return `<button type="button" class="mm-cell ${toneCls} ${activeCls}" onclick="irAFichaDesdeMiniMapa(${id})" title="${tip}">${String(id).padStart(2, "0")}</button>`;
+    const scoreArg = score ? score : "";
+    return `<button type="button"
+                    class="mm-cell ${toneCls} ${activeCls}"
+                    onmouseenter="mostrarHoverPreview(event, ${id}, '${scoreArg}')"
+                    onmousemove="moverHoverPreview(event)"
+                    onmouseleave="ocultarHoverPreview()"
+                    onclick="ocultarHoverPreview(); irAFichaDesdeMiniMapa(${id})">${String(id).padStart(2, "0")}</button>`;
   }).join("");
 }
 
@@ -289,6 +325,12 @@ function irAFichaDesdeMiniMapa(stmtId) {
   tarjetaActiva = Number(stmtId);
   renderPasoGrilla();
   document.getElementById("activeDock").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function volverAPendientes() {
+  const pendientes = getPendientes();
+  tarjetaActiva = pendientes.length > 0 ? pendientes[0] : null;
+  renderPasoGrilla();
 }
 
 function renderDockActivo(pendientes) {
@@ -299,6 +341,7 @@ function renderDockActivo(pendientes) {
   const hintEl = document.getElementById("dockHint");
   const btnPrev = document.getElementById("btnDockPrev");
   const btnNext = document.getElementById("btnDockNext");
+  const btnVolver = document.getElementById("btnVolverPendientes");
   const btnQuitar = document.getElementById("btnDevolverBandeja");
   const picker = document.getElementById("quickColPicker");
 
@@ -306,11 +349,12 @@ function renderDockActivo(pendientes) {
     dock.classList.remove("mode-edit");
     badge.className = "focus-pill";
     badge.textContent = "Tablero completo (35 / 35)";
-    title.textContent = "Todas las fichas fueron ubicadas";
-    textEl.textContent = "Puede tocar cualquier ficha en el tablero o en el mapa de avance para leerla completa, moverla o intercambiarla en 2 clics, o continuar a las Preguntas de cierre.";
+    title.textContent = "Todas las frases fueron ubicadas";
+    textEl.textContent = "Pasá el cursor sobre cualquier número del tablero para leer la frase, hacé clic en ella para verla completa acá, moverla o intercambiarla en 2 clics, o continuá a las Preguntas de cierre.";
     hintEl.textContent = "";
     btnPrev.style.display = "none";
     btnNext.style.display = "none";
+    btnVolver.style.display = "none";
     btnQuitar.style.display = "none";
     picker.innerHTML = "";
     return;
@@ -328,19 +372,22 @@ function renderDockActivo(pendientes) {
   badge.className = "focus-pill" + (enGrilla ? " edit" : "");
 
   if (enGrilla) {
-    badge.textContent = `Editando · Columna ${actualScore}`;
-    title.textContent = `FICHA #${String(stmt.id).padStart(2, "0")}`;
-    hintEl.textContent = "Toca otra columna libre para moverla, o toca directamente otra ficha del tablero para intercambiarlas:";
+    badge.textContent = `Viendo / Editando · Columna ${actualScore}`;
+    title.textContent = `FRASE #${String(stmt.id).padStart(2, "0")}`;
+    hintEl.textContent = "Tocá otra columna libre para moverla, o tocá otro número en el tablero para intercambiarlas:";
     btnPrev.style.display = "none";
     btnNext.style.display = "none";
+    btnVolver.style.display = "inline-flex";
+    btnVolver.textContent = pendientes.length > 0 ? "Seguir pendientes" : "Cerrar vista";
     btnQuitar.style.display = "inline-flex";
   } else {
     const idxPend = pendientes.indexOf(tarjetaActiva);
     badge.textContent = `Pendiente ${idxPend + 1} de ${pendientes.length}`;
-    title.textContent = `FICHA #${String(stmt.id).padStart(2, "0")}`;
-    hintEl.textContent = "1 clic en la columna (-4 a +4) para ubicar esta ficha (o toca cualquier ficha del tablero para revisarla o cambiarla):";
+    title.textContent = `FRASE #${String(stmt.id).padStart(2, "0")}`;
+    hintEl.textContent = "1 clic en la columna (-4 a +4) para ubicar esta frase (o tocá cualquier número del tablero para revisarla):";
     btnPrev.style.display = pendientes.length > 1 ? "inline-flex" : "none";
     btnNext.style.display = pendientes.length > 1 ? "inline-flex" : "none";
+    btnVolver.style.display = "none";
     btnQuitar.style.display = "none";
   }
 
@@ -353,7 +400,7 @@ function renderDockActivo(pendientes) {
     return `
       <button class="qcp-btn ${col.tono} ${lleno ? 'full' : ''} ${esActual ? 'current-col' : ''}"
               onclick="ubicarEnColumna(${stmt.id}, '${col.score}')"
-              title="${lleno ? 'Columna llena: toca una ficha de esa columna para intercambiarla' : 'Ubicar en ' + col.score}">
+              title="${lleno ? 'Columna llena: tocá una frase de esa columna para intercambiarla' : 'Ubicar en ' + col.score}">
         <span>${col.score}</span>
         <small>${usados}/${col.cupo}</small>
       </button>
@@ -440,7 +487,7 @@ function ubicarEnColumna(stmtId, targetScore) {
   }
 
   if (state.grilla[targetScore].length >= colDef.cupo) {
-    mostrarToast(`La columna ${targetScore} está llena (${colDef.cupo}/${colDef.cupo}). Para cambiarla, toca directamente la ficha de ${targetScore} que quieras intercambiar.`, "error");
+    mostrarToast(`La columna ${targetScore} está llena (${colDef.cupo}/${colDef.cupo}). Para cambiarla, tocá directamente un número de ${targetScore} para intercambiarlo.`, "error");
     return;
   }
 
@@ -461,7 +508,7 @@ function devolverActivaABandeja() {
   const actualScore = getUbicacionEnGrilla(tarjetaActiva);
   if (actualScore !== null) {
     state.grilla[actualScore] = state.grilla[actualScore].filter(id => id !== tarjetaActiva);
-    mostrarToast(`Ficha #${tarjetaActiva} quitada de ${actualScore}.`);
+    mostrarToast(`Frase #${tarjetaActiva} quitada de ${actualScore}.`);
   }
   guardarEstado();
   renderPasoGrilla();
@@ -475,12 +522,67 @@ function seleccionarDesdeBandeja(stmtId) {
 
 function vaciarGrilla() {
   if (totalUbicadasEnGrilla() === 0) return;
-  if (!confirm("¿Seguro que desea vaciar todas las fichas ubicadas en el tablero?")) return;
+  if (!confirm("¿Seguro que desea vaciar todas las frases ubicadas en el tablero?")) return;
   CONFIG_GRILLA.forEach(col => { state.grilla[col.score] = []; });
   const pendientes = getPendientes();
   tarjetaActiva = pendientes.length > 0 ? pendientes[0] : null;
   guardarEstado();
   renderPasoGrilla();
+}
+
+/* ---------------- VISTA PREVIA FLOTANTE AL PASAR EL CURSOR ---------------- */
+function mostrarHoverPreview(ev, stmtId, score) {
+  const tip = document.getElementById("hoverPreviewTooltip");
+  const stmt = getStmt(stmtId);
+  if (!tip || !stmt) return;
+
+  const colTxt = score ? `Columna ${score}` : "Pendiente de ubicar";
+  tip.innerHTML = `
+    <div class="hover-preview-head">
+      <span>FRASE #${String(stmt.id).padStart(2, "0")}</span>
+      <span>${escapeHtml(colTxt)}</span>
+    </div>
+    <p class="hover-preview-text">${escapeHtml(stmt.texto)}</p>
+    <div class="hover-preview-foot">Clic para verla completa arriba, moverla o intercambiarla</div>
+  `;
+  tip.classList.add("visible");
+  tip.setAttribute("aria-hidden", "false");
+  posicionarHoverPreview(ev);
+}
+
+function moverHoverPreview(ev) {
+  const tip = document.getElementById("hoverPreviewTooltip");
+  if (!tip || !tip.classList.contains("visible")) return;
+  posicionarHoverPreview(ev);
+}
+
+function posicionarHoverPreview(ev) {
+  const tip = document.getElementById("hoverPreviewTooltip");
+  if (!tip) return;
+  const pad = 14;
+  const rect = tip.getBoundingClientRect();
+  let left = ev.clientX + 16;
+  let top = ev.clientY + 16;
+
+  if (left + rect.width + pad > window.innerWidth) {
+    left = ev.clientX - rect.width - 16;
+  }
+  if (left < pad) left = pad;
+
+  if (top + rect.height + pad > window.innerHeight) {
+    top = ev.clientY - rect.height - 16;
+  }
+  if (top < pad) top = pad;
+
+  tip.style.left = left + "px";
+  tip.style.top = top + "px";
+}
+
+function ocultarHoverPreview() {
+  const tip = document.getElementById("hoverPreviewTooltip");
+  if (!tip) return;
+  tip.classList.remove("visible");
+  tip.setAttribute("aria-hidden", "true");
 }
 
 function renderGrillaBoard() {
@@ -501,20 +603,24 @@ function renderGrillaBoard() {
         slotsHtml += `
           <div class="q-slot filled ${col.tono} ${isSel ? 'is-selected' : ''} ${swapCls}"
                draggable="true"
-               ondragstart="onDragStart(event, ${id})"
+               ondragstart="ocultarHoverPreview(); onDragStart(event, ${id})"
                ondragover="onCardDragOver(event)"
                ondragleave="onCardDragLeave(event)"
                ondrop="onDropOnCard(event, ${id})"
-               onclick="clickTarjetaEnGrilla(${id})"
-               title="#${id}: ${escapeHtml(stmt.texto)}">
+               onmouseenter="mostrarHoverPreview(event, ${id}, '${col.score}')"
+               onmousemove="moverHoverPreview(event)"
+               onmouseleave="ocultarHoverPreview()"
+               onclick="ocultarHoverPreview(); clickTarjetaEnGrilla(${id})"
+               aria-label="Frase ${id}: ${escapeHtml(stmt.texto)}">
             <div class="slot-num">#${String(id).padStart(2, "0")}</div>
-            <div class="slot-snippet">${escapeHtml(stmt.texto)}</div>
           </div>
         `;
       } else {
         slotsHtml += `
-          <div class="q-slot" onclick="onEmptySlotClick('${col.score}')">
-            <span>${tarjetaActiva !== null ? '+ Ubicar' : 'Vacío'}</span>
+          <div class="q-slot"
+               onclick="onEmptySlotClick('${col.score}')"
+               title="${tarjetaActiva !== null ? 'Ubicar frase activa en ' + col.score : 'Espacio libre en ' + col.score}">
+            <span>${tarjetaActiva !== null ? '+' : ''}</span>
           </div>
         `;
       }
@@ -594,7 +700,7 @@ function renderBandejaPendientes(pendientes) {
            ondragstart="onDragStart(event, ${id})"
            onclick="seleccionarDesdeBandeja(${id})">
         <div class="tray-card-head">
-          <span style="color:var(--color-primario);">FICHA #${String(id).padStart(2, "0")}</span>
+          <span style="color:var(--color-primario);">FRASE #${String(id).padStart(2, "0")}</span>
           ${isSel ? '<span style="color:var(--color-sol); font-size:0.72rem;">● En foco arriba</span>' : ''}
         </div>
         <div class="tray-card-text">${escapeHtml(stmt.texto)}</div>
@@ -618,7 +724,7 @@ function renderBloqueExtremo(stmtId, puntaje, cls) {
   const val = state.justificaciones[stmtId] || "";
   return `
     <div class="extreme-item ${cls}">
-      <div class="extreme-meta">FICHA #${String(stmt.id).padStart(2, "0")} &middot; PUNTAJE ${puntaje}</div>
+      <div class="extreme-meta">FRASE #${String(stmt.id).padStart(2, "0")} &middot; PUNTAJE ${puntaje}</div>
       <div class="extreme-quote">“${escapeHtml(stmt.texto)}”</div>
       <textarea class="form-textarea"
                 placeholder="Explique brevemente por qué ubicó esta afirmación en ${puntaje}..."
@@ -674,7 +780,7 @@ function construirPayloadFinal() {
 
 async function enviarEstudio() {
   if (totalUbicadasEnGrilla() !== Q_SET.length) {
-    mostrarToast("Debe ubicar las 35 fichas en la grilla antes de enviar.", "error");
+    mostrarToast("Debe ubicar las 35 frases en el tablero antes de enviar.", "error");
     return;
   }
 

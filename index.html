@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prueba Piloto — Estudio Q — Planificación energética del hábitat urbano para Salta</title>
+  <title>Planificación energética del hábitat urbano para Salta (Prueba Piloto)</title>
   <!-- Tipografías editoriales y de ficha técnica (Google Fonts con fallback local) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -51,7 +51,7 @@
          ==================================================================== -->
     <section id="step-0" class="step-section active">
       <div class="card">
-        <h2 id="uiPortadaTitulo">Estudio de Percepciones Sociales (Metodología Q)</h2>
+        <h2 id="uiPortadaTitulo">Estudio de percepciones sociales sobre energía, vivienda y ciudad</h2>
         <p id="uiPortadaPreambulo" class="muted"></p>
 
         <div class="info-banner" id="uiPortadaResumenPasos"></div>
@@ -89,20 +89,23 @@
           </label>
         </div>
 
+        <!-- Contacto de consulta (editable en config.js) -->
+        <div class="contact-strip" id="uiContactoPortada" style="display:none;"></div>
+
         <div class="btn-row" style="justify-content:flex-end;">
-          <button class="btn btn-primary" onclick="iniciarGrilla()">Continuar al tablero de frases &rarr;</button>
+          <button class="btn btn-primary" onclick="iniciarGrilla()">Continuar al Tablero de frases &rarr;</button>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SOLAPA 2: CODIFICACIÓN DIRECTA SOBRE LA GRILLA Q (-4 A +4, N = 35)
+         SOLAPA 2: TABLERO DE FRASES (-4 A +4, N = 35)
          ==================================================================== -->
     <section id="step-1" class="step-section">
       <div class="card" style="padding:15px 18px; margin-bottom:12px;">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
           <div style="flex:1; min-width:240px;">
-            <h2 style="margin-bottom:4px; font-size:1.15rem;">Ordenamiento directo en el tablero</h2>
+            <h2 style="margin-bottom:4px; font-size:1.15rem;">Tablero de frases</h2>
             <p class="muted" id="uiConsignaGrilla" style="margin:0; font-size:0.86rem;"></p>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
@@ -112,25 +115,26 @@
         </div>
       </div>
 
-      <!-- Mini-mapa interactivo de avance de las 35 fichas -->
+      <!-- Mini-mapa interactivo de avance de las 35 frases -->
       <div class="minimap-wrap">
         <div class="minimap-head">
-          <span><strong>Mapa de avance (35 fichas):</strong> toca cualquier número para ir directo a esa afirmación</span>
+          <span><strong>Mapa de avance (35 frases):</strong> tocá cualquier número para ir directo a esa afirmación</span>
           <span id="miniMapResumen" style="font-family:var(--fuente-mono); font-weight:700;">0 / 35 ubicadas</span>
         </div>
         <div class="minimap-grid" id="miniMapGrid"></div>
       </div>
 
-      <!-- Ficha en mano (Panel de foco fijo superior para 1 clic / 2 clics swap) -->
+      <!-- Frase activa (Panel de foco fijo superior para lectura completa y ubicación rápida) -->
       <div id="activeDock" class="active-hand-bar visible">
         <div class="active-hand-header">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="focus-pill" id="dockBadge">Siguiente ficha</span>
-            <span class="dock-card-code" id="dockTitle">FICHA #</span>
+            <span class="focus-pill" id="dockBadge">Siguiente frase</span>
+            <span class="dock-card-code" id="dockTitle">FRASE #</span>
           </div>
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-            <button class="btn btn-secondary btn-xs" id="btnDockPrev" onclick="navegarPendiente(-1)" title="Ver ficha anterior">&larr; Ant.</button>
-            <button class="btn btn-secondary btn-xs" id="btnDockNext" onclick="navegarPendiente(1)" title="Ver ficha siguiente">Sig. &rarr;</button>
+            <button class="btn btn-secondary btn-xs" id="btnDockPrev" onclick="navegarPendiente(-1)" title="Ver frase anterior">&larr; Ant.</button>
+            <button class="btn btn-secondary btn-xs" id="btnDockNext" onclick="navegarPendiente(1)" title="Ver frase siguiente">Sig. &rarr;</button>
+            <button class="btn btn-secondary btn-xs" id="btnVolverPendientes" style="display:none;" onclick="volverAPendientes()">Cerrar vista</button>
             <button class="btn btn-danger-outline btn-xs" id="btnDevolverBandeja" style="display:none;" onclick="devolverActivaABandeja()">Quitar del tablero</button>
           </div>
         </div>
@@ -141,7 +145,7 @@
         <div class="quick-col-picker" id="quickColPicker"></div>
       </div>
 
-      <!-- Tablero Q-Sort enmarcado sobre mesa con gradiente de 9 tonos -->
+      <!-- Tablero compacto sobre mesa con gradiente de 9 tonos -->
       <div class="board-frame">
         <div class="q-grid-scroll">
           <div class="q-grid" id="qGridBoard"></div>
@@ -158,11 +162,11 @@
         </div>
       </div>
 
-      <!-- Fichero de tarjetas pendientes -->
+      <!-- Fichero de frases pendientes -->
       <div class="card" id="traySectionCard">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <h3 style="margin:0;">Fichas pendientes de ubicar (<span id="p1PendientesCount">35</span>)</h3>
-          <span class="muted" style="font-size:0.79rem;">Toca cualquier ficha para traerla al panel de arriba (o arrástrala al tablero en PC)</span>
+          <h3 style="margin:0;">Frases pendientes de ubicar (<span id="p1PendientesCount">35</span>)</h3>
+          <span class="muted" style="font-size:0.79rem;">Tocá cualquier frase para traerla al panel de arriba (o arrastrala al tablero en PC)</span>
         </div>
         <div class="tray-cards" id="trayCardsContainer"></div>
       </div>
@@ -188,7 +192,7 @@
         </div>
 
         <div class="btn-row">
-          <button class="btn btn-secondary" onclick="irAPaso(1)">&larr; Volver al tablero</button>
+          <button class="btn btn-secondary" onclick="irAPaso(1)">&larr; Volver al Tablero de frases</button>
           <button class="btn btn-primary" id="btnEnviarEstudio" onclick="enviarEstudio()">Finalizar y enviar participación &#10004;</button>
         </div>
       </div>
@@ -201,9 +205,11 @@
       <div class="card" style="text-align:center; padding:38px 24px;">
         <div style="font-size:2.4rem; margin-bottom:10px;">&#9989;</div>
         <h2 style="color:var(--color-acuerdo); margin-bottom:12px;">¡Muchas gracias por participar!</h2>
-        <p id="uiEstadoEnvio" class="muted" style="max-width:540px; margin:0 auto 26px auto;">
-          Sus respuestas fueron registradas correctamente. Agradecemos su tiempo y su aporte a esta estudio doctoral (INENCO — CONICET / UNSa).
+        <p id="uiEstadoEnvio" class="muted" style="max-width:540px; margin:0 auto 20px auto;">
+          Sus respuestas fueron registradas correctamente. Agradecemos su tiempo y su aporte a este estudio doctoral (INENCO — CONICET / UNSa).
         </p>
+
+        <div class="contact-strip contact-strip-center" id="uiContactoCierre" style="display:none;"></div>
 
         <div style="padding-top:18px; border-top:1px solid var(--color-borde);">
           <button class="btn btn-secondary" onclick="reiniciarParaNuevoParticipante()">Iniciar una nueva participación</button>
@@ -212,6 +218,9 @@
     </section>
 
   </main>
+
+  <!-- Tooltip flotante instantáneo al pasar el cursor sobre cualquier casillero ocupado -->
+  <div id="hoverPreviewTooltip" class="hover-preview" role="tooltip" aria-hidden="true"></div>
 
   <div id="toast" class="toast"></div>
 
